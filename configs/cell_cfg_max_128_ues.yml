@@ -1,0 +1,41 @@
+#   This file contains the PUCCH configuration for the gNB to support:
+#   - SR period 20ms or 40ms.
+#   - CSI period 20ms or 40ms.
+#   - Max 128 UEs.
+
+#   NOTEs:
+#   - This configuration is optimized for TDD 7D-2U configuration, but it still works for TDD configurations
+#     with more than 2 UL slots.
+#   - This configuration might work for more than 128 UEs, although it hasn't been tested for those scenarios.
+
+cell_cfg:
+  dl_arfcn: 368500                  # ARFCN of the downlink carrier (center frequency).
+  band: 3                           # The NR band.
+  channel_bandwidth_MHz: 20         # Bandwith in MHz. Number of PRBs will be automatically derived.
+  common_scs: 15                    # Subcarrier spacing in kHz used for data.
+  plmn: "00101"                     # PLMN broadcasted by the gNB.
+  tac: 7                            # Tracking area code (needs to match the core configuration).
+  pdcch:
+    common:
+      ss0_index: 0                  # Set search space zero index to match srsUE capabilities
+      coreset0_index: 12            # Set search CORESET Zero index to match srsUE capabilities
+    dedicated:
+      ss2_type: common              # Search Space type, has to be set to common
+      dci_format_0_1_and_1_1: false # Set correct DCI format (fallback)
+  prach:
+    prach_config_index: 1    
+  pucch:
+    sr_period_ms: 20   # This can be set either 20 or 40 ms.
+    f0_or_f1_nof_cell_res_sr: 50
+    f2_or_f3_or_f4_nof_cell_res_csi: 50
+  csi:
+    csi_rs_period: 40  # This can be set either 20 or 40 ms.
+  ul_common:
+    max_ul_grants_per_slot: 64
+    max_pucchs_per_slot: 63
+  pusch:
+    max_puschs_per_slot: 1
+  tdd_ul_dl_cfg:
+    nof_dl_symbols: 7
+    nof_dl_slots: 7
+    nof_ul_slots: 2

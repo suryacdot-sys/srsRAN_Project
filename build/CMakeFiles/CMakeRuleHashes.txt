@@ -1,0 +1,8 @@
+# Hashes of file build rules.
+63163e983cfde41624010e882ce932c6 docs/CMakeFiles/doxygen
+3f77e3bff124bce16df6f79b72ca8173 docs/CMakeFiles/doxygen-clean
+7d21d90e73babacff960abc8cafb3fea docs/CMakeFiles/doxygen-du-high
+e50d1a88b9eef3b7135b825fafc73824 docs/CMakeFiles/doxygen-fapi
+6b23dd1ef2765a9e4d781e2d7c617233 docs/CMakeFiles/doxygen-phy
+ffbed580e880093d4c5f1ac7aeb9bef8 docs/CMakeFiles/doxygen-support
+a543e53cc0104ada5129d8c6a076d650 lib/support/versioning/CMakeFiles/gen_build_info
